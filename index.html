@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Record Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1>Library Record Manager</h1>
+            <p class="subtitle">Organize, track, and manage library inventory efficiently</p>
+        </header>
+
+        <!-- Summary Statistics -->
+        <section class="stats-grid" aria-label="Library Summary">
+            <div class="stat-card">
+                <span class="stat-label">Total Books</span>
+                <span class="stat-value" id="totalCount">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Available</span>
+                <span class="stat-value text-available" id="availableCount">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Issued</span>
+                <span class="stat-value text-issued" id="issuedCount">0</span>
+            </div>
+        </section>
+
+        <!-- Add Book Section -->
+        <section class="card form-container">
+            <h2>Add New Book</h2>
+            <form id="addBookForm" onsubmit="addBook(event)">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="bookId">Book ID</label>
+                        <input type="text" id="bookId" placeholder="e.g., B101" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="bookName">Book Name</label>
+                        <input type="text" id="bookName" placeholder="e.g., Clean Code" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="author">Author Name</label>
+                        <input type="text" id="author" placeholder="e.g., Robert C. Martin" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Add Book</button>
+                    <button type="button" class="btn btn-secondary" onclick="loadSampleData()">Load Sample Books</button>
+                </div>
+            </form>
+            <div id="toastMessage" class="toast" role="status" aria-live="polite"></div>
+        </section>
+
+        <!-- Search & Filter Section -->
+        <section class="card search-container">
+            <div class="search-header">
+                <h2>Book Records</h2>
+                <div class="filter-controls">
+                    <input
+                        type="text"
+                        id="searchBook"
+                        placeholder="Search by ID, Book Name, or Author..."
+                        oninput="filterAndDisplayBooks()"
+                    >
+                    <select id="statusFilter" onchange="filterAndDisplayBooks()" aria-label="Filter by status">
+                        <option value="All">All Statuses</option>
+                        <option value="Available">Available</option>
+                        <option value="Issued">Issued</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Book ID</th>
+                            <th>Book Name</th>
+                            <th>Author</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookList">
+                        <!-- Books render dynamically here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
